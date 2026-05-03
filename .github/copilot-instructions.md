@@ -1,0 +1,5 @@
+- Build with Next.js App Router and TypeScript.
+- Keep queue state and API logic in `src/lib` and `src/app/api`.
+- Keep UI pages simple and task-focused: kiosk, monitor, and window control.
+- Prefer small, readable components and minimal dependencies.
+- Run lint and build checks before handoff.
