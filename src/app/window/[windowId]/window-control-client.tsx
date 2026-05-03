@@ -74,7 +74,7 @@ export default function WindowControlClient({
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.message ?? "No patients waiting");
       setWin(data.window);
-      setSelectedServiceId("");
+      setSelectedServiceIds([]);
       showMsg(data.ticket ? `Now serving ${data.ticket.code}` : "No patients waiting", data.ticket ? "ok" : "err");
     } catch (err) {
       showMsg(err instanceof Error ? err.message : "No patients waiting", "err");
