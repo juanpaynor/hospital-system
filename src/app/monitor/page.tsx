@@ -112,7 +112,7 @@ export default function MonitorPage() {
         const snapshot: Snapshot = await res.json();
         setData(snapshot);
 
-        const latest = snapshot.recentCalls[0];
+        const latest = snapshot.recentCalls?.[0];
         if (latest && latest.id !== lastCallIdRef.current) {
           lastCallIdRef.current = latest.id;
           handleNewCall(latest);
@@ -132,7 +132,7 @@ export default function MonitorPage() {
     setVoiceEnabled(true);
   };
 
-  const latestCall = data?.recentCalls[0] ?? null;
+  const latestCall = data?.recentCalls?.[0] ?? null;
 
   return (
     <>
