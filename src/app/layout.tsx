@@ -15,7 +15,6 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Diagnostic Center Queueing",
   description: "Ticketing, monitor display, and per-window queue controls",
-  icons: { icon: "/favicon.png" },
 };
 
 export default function RootLayout({
