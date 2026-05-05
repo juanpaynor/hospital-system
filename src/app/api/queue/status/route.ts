@@ -1,11 +1,9 @@
-import { getQueueSnapshot } from "@/lib/queue";
+import { NextResponse } from "next/server";
+import { getQueueSnapshot } from "@/lib/queue-store";
 
 export async function GET() {
-  try {
-    const snapshot = await getQueueSnapshot();
-    return Response.json(snapshot);
-  } catch (err) {
-    console.error(err);
-    return Response.json({ error: "Failed to fetch queue status" }, { status: 500 });
-  }
+  return NextResponse.json({
+    ok: true,
+    ...getQueueSnapshot(),
+  });
 }

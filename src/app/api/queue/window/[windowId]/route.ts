@@ -1,45 +1,44 @@
-import { callNext, toggleWindow, updateWindow } from "@/lib/queue";
+import { NextResponse } from "next/server";
+import { callNext, toggleWindow } from "@/lib/queue-store";
 
-type RouteContext = { params: Promise<{ windowId: string }> };
+type RouteContext = {
+  params: Promise<{
+    windowId: string;
+  }>;
+};
 
 export async function PATCH(request: Request, context: RouteContext) {
-  try {
-    const { windowId } = await context.params;
-    const id = parseInt(windowId, 10);
-    const body = (await request.json().catch(() => null)) as {
-      active?: boolean;
-      serviceId?: string | null;
-      windowType?: "cashier" | "service";
-    } | null;
+  const { windowId } = await context.params;
+  const body = (await request.json().catch(() => null)) as
+    | { active?: boolean }
+    | null;
 
-    if (body && ("serviceId" in body || "windowType" in body)) {
-      const win = await updateWindow(id, {
-        ...(("serviceId" in body) && { serviceId: body.serviceId ?? null }),
-        ...(body.windowType && { windowType: body.windowType }),
-      });
-      return Response.json({ window: win });
-    }
+  const windowState = toggleWindow(windowId, body?.active);
 
-    const win = await toggleWindow(id, body?.active);
-    return Response.json({ window: win });
-  } catch (err) {
-    console.error(err);
-    return Response.json({ error: "Failed to update window" }, { status: 500 });
-  }
+  return NextResponse.json({
+    ok: true,
+    window: windowState,
+  });
 }
 
 export async function POST(_request: Request, context: RouteContext) {
-  try {
-    const { windowId } = await context.params;
-    const id = parseInt(windowId, 10);
-    const result = await callNext(id);
+  const { windowId } = await context.params;
+  const result = callNext(windowId);
 
-    if ("error" in result) {
-      return Response.json({ ok: false, message: result.error, window: result.window }, { status: 400 });
-    }
-    return Response.json({ ok: true, ticket: result.ticket, window: result.window });
-  } catch (err) {
-    console.error(err);
-    return Response.json({ error: "Failed to call next" }, { status: 500 });
+  if ("error" in result) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message: result.error,
+        window: result.window,
+      },
+      { status: 400 }
+    );
   }
+
+  return NextResponse.json({
+    ok: true,
+    ticket: result.ticket,
+    window: result.window,
+  });
 }
