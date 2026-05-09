@@ -1,5 +1,6 @@
 import { listWindows } from "@/lib/queue";
 import Link from "next/link";
+import Image from "next/image";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +10,9 @@ export default async function WindowIndexPage() {
   return (
     <div style={{ minHeight: "100vh", background: "#F0F4FF", display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 24px" }}>
       <div style={{ maxWidth: 480, width: "100%" }}>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 24 }}>
+          <Image src="/logo-transparent.png" alt="Diagnostic Center" width={400} height={150} style={{ objectFit: "contain", width: "auto", maxWidth: 400, height: "auto", maxHeight: 150 }} priority />
+        </div>
         <p style={{ fontSize: 12, fontWeight: 700, color: "#3B82F6", textTransform: "uppercase", letterSpacing: "0.15em", margin: "0 0 8px" }}>
           Staff Panel
         </p>

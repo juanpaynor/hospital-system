@@ -175,7 +175,7 @@ export default function MonitorPage() {
         {/* Top bar */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "20px 32px", borderBottom: "1.5px solid #E2E8F0", background: "white" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <Image src="/logo.png" alt="Diagnostic Center" width={600} height={160} style={{ objectFit: "contain", height: 160, width: "auto" }} priority />
+            <Image src="/logo-transparent.png" alt="Diagnostic Center" width={600} height={160} style={{ objectFit: "contain", height: 160, width: "auto" }} priority />
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>

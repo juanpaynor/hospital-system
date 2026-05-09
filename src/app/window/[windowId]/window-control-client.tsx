@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { SERVICE_COLORS } from "@/lib/queue";
 
 type QueueTicket = {
@@ -149,6 +150,7 @@ export default function WindowControlClient({
         {/* Header */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 24 }}>
           <div>
+            <Image src="/logo-transparent.png" alt="Diagnostic Center" width={320} height={120} style={{ objectFit: "contain", width: "auto", maxWidth: 320, height: "auto", maxHeight: 120, display: "block", margin: "0 auto 16px" }} priority />
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <h1 style={{ fontSize: 26, fontWeight: 800, color: "#0F172A", margin: 0 }}>{win.name}</h1>
               <span style={{ fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 20, textTransform: "uppercase", letterSpacing: "0.08em", background: isCashier ? "#DBEAFE" : "#D1FAE5", color: isCashier ? "#1E40AF" : "#065F46" }}>

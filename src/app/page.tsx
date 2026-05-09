@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Home() {
   return (
@@ -11,15 +12,17 @@ export default function Home() {
 
         {/* Header */}
         <div style={{ padding: "48px 40px 0", maxWidth: 900, margin: "0 auto", width: "100%" }}>
-          <p style={{ fontSize: 12, fontWeight: 700, color: "#3B82F6", textTransform: "uppercase", letterSpacing: "0.2em", margin: 0 }}>
-            St. John of the Cross
-          </p>
-          <h1 style={{ fontSize: 36, fontWeight: 800, color: "#0F172A", margin: "8px 0 4px" }}>
-            Diagnostic Center
-          </h1>
-          <p style={{ fontSize: 16, color: "#64748B", margin: 0 }}>
-            Queue Management System
-          </p>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 16 }}>
+            <Image
+              src="/logo-transparent.png"
+              alt="Diagnostic Center"
+              width={500}
+              height={180}
+              style={{ objectFit: "contain", width: "auto", maxWidth: 500, height: "auto", maxHeight: 180 }}
+              priority
+            />
+            <p style={{ fontSize: 16, color: "#64748B", margin: "8px 0 0" }}>Queue Management System</p>
+          </div>
         </div>
 
         {/* Cards */}

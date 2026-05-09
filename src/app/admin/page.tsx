@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { SERVICE_COLORS } from "@/lib/queue";
 
 type Service = {
@@ -188,8 +189,8 @@ export default function AdminPage() {
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 32 }}>
           <div>
-            <p style={{ fontSize: 12, fontWeight: 600, color: "#3B82F6", textTransform: "uppercase", letterSpacing: "0.1em", margin: 0 }}>Diagnostic Center</p>
-            <h1 style={{ fontSize: 28, fontWeight: 700, color: "#0F172A", margin: "4px 0 0" }}>Queue Administration</h1>
+            <Image src="/logo-transparent.png" alt="Diagnostic Center" width={320} height={120} style={{ objectFit: "contain", width: "auto", maxWidth: 320, height: "auto", maxHeight: 120, display: "block", marginBottom: 10 }} priority />
+            <h1 style={{ fontSize: 28, fontWeight: 700, color: "#0F172A", margin: 0 }}>Queue Administration</h1>
           </div>
           <Link href="/" style={{ fontSize: 14, color: "#3B82F6", textDecoration: "none", fontWeight: 500 }}>← Home</Link>
         </div>
